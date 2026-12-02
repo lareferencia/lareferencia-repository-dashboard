@@ -138,6 +138,7 @@ export default {
   unknownFailures: 'Failures with unknown requirement',
   mandatoryFailures: 'Mandatory failures',
   optionalFailures: 'Optional failures',
+  notApplicable: 'Not applicable',
   noEvaluations: 'No evaluations',
   requirement: 'Requirement',
   description: 'Description',

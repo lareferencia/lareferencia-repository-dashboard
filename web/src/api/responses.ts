@@ -55,7 +55,7 @@ export function isRecord(row: ValidationRecord, snapshot: number) {
   const outcomes = [row.isValid, row.isTransformed]
   return metadata.every(value => value == null || typeof value === 'string')
     && outcomes.every(value => value == null || typeof value === 'boolean')
-    && hasRuleIds(row.validRulesID) && hasRuleIds(row.invalidRulesID)
+    && hasRuleIds(row.validRulesID) && hasRuleIds(row.invalidRulesID) && hasRuleIds(row.notApplicableRulesID)
     && hasOccurrenceMap(row.validOccurrencesByRuleID) && hasOccurrenceMap(row.invalidOccurrencesByRuleID)
 }
 

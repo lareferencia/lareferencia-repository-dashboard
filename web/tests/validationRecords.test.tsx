@@ -39,6 +39,17 @@ it('shows record validity consistently in the list and detail', async () => {
   expect(within(await screen.findByRole('dialog')).getByText('Válido')).toBeVisible()
 })
 
+it('lists skipped rules separately when no rule passed or failed', async () => {
+  const row = { ...historicRow, isValid: true, invalidRulesID: [], notApplicableRulesID: ['99'] }
+  fixture({ [recordsPath + firstPage]: () => Response.json({ content: [row], totalElements: 1 }) })
+  await open('/AREANDINA/validation/6?view=records')
+  fireEvent.click(await screen.findByRole('button', { name: row.identifier }))
+  const detail = within(await screen.findByRole('dialog'))
+  expect(detail.getByRole('heading', { name: 'No aplica' })).toBeVisible()
+  expect(detail.getByRole('listitem')).toHaveTextContent('#99')
+  expect(detail.queryByText('Sin evaluaciones')).toBeNull()
+})
+
 it('retries a failed records request without losing the report or its filters', async () => {
   let attempts = 0
   fixture({ [recordsPath + 'invalid_rules=5&' + firstPage]: () => ++attempts === 1

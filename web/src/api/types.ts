@@ -64,6 +64,7 @@ export type ValidationRecord = {
   isTransformed?: boolean | null
   validRulesID?: (string | number)[] | null
   invalidRulesID?: (string | number)[] | null
+  notApplicableRulesID?: (string | number)[] | null
   validOccurrencesByRuleID?: Record<string, string[]> | null
   invalidOccurrencesByRuleID?: Record<string, string[]> | null
 }

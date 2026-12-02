@@ -136,6 +136,7 @@ export default {
   unknownFailures: 'Fallos de obligatoriedad desconocida',
   mandatoryFailures: 'Fallos obligatorios',
   optionalFailures: 'Fallos opcionales',
+  notApplicable: 'No aplica',
   noEvaluations: 'Sin evaluaciones',
   requirement: 'Obligatoriedad',
   description: 'Descripción',
