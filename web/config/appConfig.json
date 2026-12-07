@@ -9,7 +9,7 @@
   "statistics_module": {
     "active": true,
     "historic_stats": {
-      "widget_url": "https://cdn.jsdelivr.net/gh/lareferencia/lrhw@1.1.6/dist/assets/chunks/historic-widget.js",
+      "widget_url": "https://cdn.jsdelivr.net/gh/lareferencia/lrhw@2.0.1/dist/assets/chunks/historic-widget.js",
       "is_national_aggregator": false,
       "scope_labels": { "N": "National node", "R": "Repository" }
     }
