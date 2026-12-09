@@ -1,6 +1,7 @@
 import type es from './es'
 
 export default {
+  recordActions: "Actions",
   openResource: "Open resource",
   resourceAlternatives: "Other links ({{count}})",
   resourceNoUrl: "No resource link was found.",

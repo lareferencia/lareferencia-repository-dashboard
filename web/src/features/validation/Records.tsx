@@ -19,13 +19,19 @@ function RecordTable({ rows, rules, portal, empty, ...scope }: ReportScope & { e
   const { t } = useTranslation()
   const [selected, setSelected] = useState<ValidationRecord | null>(null)
   return <><TableContainer><Table size="small" aria-label={t('selectedRecords')}>
-    <TableHead><TableRow>{['identifier', 'recordStatus', 'is_transformed', 'invalid_rules', 'detail'].map(key => <TableCell key={key}>{t(key)}</TableCell>)}</TableRow></TableHead>
+    <TableHead><TableRow>{['identifier', 'recordStatus', 'is_transformed', 'invalid_rules', 'recordActions'].map(key => <TableCell key={key}>{t(key)}</TableCell>)}</TableRow></TableHead>
     <TableBody>{rows.map(row => <TableRow hover key={row.id}>
       <TableCell><Button size="small" sx={{ p: 0, color: 'text.primary', fontWeight: 400, textAlign: 'left', overflowWrap: 'anywhere' }}
         onClick={() => setSelected(row)}>{row.identifier}</Button></TableCell>
       <TableCell><RecordStatus valid={row.isValid} size="small" /></TableCell>
       <TableCell>{row.isTransformed ? <Chip size="small" color="warning" label={t('is_transformed')} /> : '—'}</TableCell>
-      <TableCell>{row.invalidRulesID?.length ?? '—'}</TableCell><TableCell align="right"><ResourceLinkAction {...scope} identifier={row.identifier} /><Button size="small" startIcon={<DescriptionOutlined />} onClick={() => setSelected(row)}>{t('detail')}</Button></TableCell>
+      <TableCell>{row.invalidRulesID?.length ?? '—'}</TableCell>
+      <TableCell>
+        <Stack direction={{ xs: 'column', md: 'row' }} alignItems="flex-start" gap={1} sx={{ '& button': { whiteSpace: 'nowrap' } }}>
+          <Button size="small" variant="outlined" startIcon={<DescriptionOutlined />} onClick={() => setSelected(row)}>{t('detail')}</Button>
+          <ResourceLinkAction {...scope} identifier={row.identifier} />
+        </Stack>
+      </TableCell>
     </TableRow>)}
       {!rows.length && <TableRow><TableCell colSpan={5} align="center">{empty}</TableCell></TableRow>}
     </TableBody>

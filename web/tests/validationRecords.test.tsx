@@ -136,14 +136,16 @@ it('opens the first resource on demand and shares alternatives with the detail',
     fireEvent.click(action)
     fireEvent.click(await table.findByRole('button', { name: 'Otros enlaces (1)' }))
     expect(replace).toHaveBeenCalledWith(urls[0])
-    expect(table.getByRole('link', { name: urls[1] })).toHaveAttribute('href', urls[1])
+    const alternatives = within(await screen.findByRole('dialog', { name: 'Otros enlaces (1)' }))
+    expect(alternatives.getByRole('link', { name: urls[1] })).toHaveAttribute('href', urls[1])
+    fireEvent.click(alternatives.getByRole('button', { name: 'Cerrar' }))
     fireEvent.click(table.getByRole('button', { name: historicRow.identifier }))
     const detail = within(await screen.findByRole('dialog'))
     fireEvent.click(detail.getByRole('button', { name: 'Ir al recurso' }))
     await vi.waitFor(() => expect(replace).toHaveBeenCalledTimes(2))
     expect(replace).toHaveBeenLastCalledWith(urls[0])
     fireEvent.click(detail.getByRole('button', { name: 'Otros enlaces (1)' }))
-    expect(detail.getByRole('link', { name: urls[1] })).toHaveAttribute('href', urls[1])
+    expect(within(await screen.findByRole('dialog', { name: 'Otros enlaces (1)' })).getByRole('link', { name: urls[1] })).toHaveAttribute('href', urls[1])
   } finally {
     popup.mockRestore()
   }

@@ -1,4 +1,5 @@
 export default {
+  recordActions: "Acciones",
   openResource: "Ir al recurso",
   resourceAlternatives: "Otros enlaces ({{count}})",
   resourceNoUrl: "No se encontró un enlace al recurso.",
