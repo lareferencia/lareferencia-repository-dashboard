@@ -1,6 +1,11 @@
 import type es from './es'
 
 export default {
+  openResource: "Open resource",
+  resourceAlternatives: "Other links ({{count}})",
+  resourceNoUrl: "No resource link was found.",
+  resourceFormatUnknown: "The storage format for this harvest is unavailable.",
+  resourceLinkError: "Could not retrieve the resource link.",
   dark: 'dARK identifiers',
   darkNaanMissing: 'NAAN not configured',
   darkGuide: 'Review the ARKs assigned to this repository, their status and last update.',

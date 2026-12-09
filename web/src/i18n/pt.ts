@@ -1,6 +1,11 @@
 import type es from './es'
 
 export default {
+  openResource: "Abrir recurso",
+  resourceAlternatives: "Outras ligações ({{count}})",
+  resourceNoUrl: "Não foi encontrada uma ligação ao recurso.",
+  resourceFormatUnknown: "O formato de armazenamento desta recolha está indisponível.",
+  resourceLinkError: "Não foi possível obter a ligação ao recurso.",
   dark: 'Identificadores dARK',
   darkNaanMissing: 'NAAN não configurado',
   darkGuide: 'Consulte os ARKs atribuídos ao repositório, seu estado e a última atualização.',

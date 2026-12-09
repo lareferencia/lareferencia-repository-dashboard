@@ -1,5 +1,5 @@
 import { act, fireEvent, screen, within } from '@testing-library/react'
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
 import { fixture, open } from './dashboardFixture'
 
 const recordsPath = '/api/v5/dashboard/validation/source/AREANDINA/6/records?'
@@ -117,4 +117,34 @@ it.each(['https://portal.example/Record/', undefined])('respects the optional po
   const link = dialog.queryByRole('link', { name: 'Portal' })
   if (portal) expect(link).toHaveAttribute('href', portal + 'hash%2Fa%2Bb')
   else expect(link).toBeNull()
+})
+
+it('opens the first resource on demand and shares alternatives with the detail', async () => {
+  const path = '/api/v5/dashboard/validation/source/AREANDINA/6/resource-links?identifier=oai%3Atest%2F1'
+  const urls = ['https://repository.example/first', 'https://repository.example/second']
+  const requests = fixture({
+    [recordsPath + firstPage]: () => Response.json({ content: [historicRow], totalElements: 1 }),
+    [path]: () => Response.json(urls),
+  })
+  const replace = vi.fn()
+  const popup = vi.spyOn(window, 'open').mockReturnValue({ location: { replace } } as unknown as Window)
+  try {
+    await open('/AREANDINA/validation/6?view=records')
+    const table = within(await screen.findByRole('table', { name: 'Registros seleccionados' }))
+    const action = await table.findByRole('button', { name: 'Ir al recurso' })
+    expect(requests.mock.calls.some(([url]) => url === path)).toBe(false)
+    fireEvent.click(action)
+    fireEvent.click(await table.findByRole('button', { name: 'Otros enlaces (1)' }))
+    expect(replace).toHaveBeenCalledWith(urls[0])
+    expect(table.getByRole('link', { name: urls[1] })).toHaveAttribute('href', urls[1])
+    fireEvent.click(table.getByRole('button', { name: historicRow.identifier }))
+    const detail = within(await screen.findByRole('dialog'))
+    fireEvent.click(detail.getByRole('button', { name: 'Ir al recurso' }))
+    await vi.waitFor(() => expect(replace).toHaveBeenCalledTimes(2))
+    expect(replace).toHaveBeenLastCalledWith(urls[0])
+    fireEvent.click(detail.getByRole('button', { name: 'Otros enlaces (1)' }))
+    expect(detail.getByRole('link', { name: urls[1] })).toHaveAttribute('href', urls[1])
+  } finally {
+    popup.mockRestore()
+  }
 })

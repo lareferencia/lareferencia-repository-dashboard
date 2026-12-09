@@ -1,4 +1,9 @@
 export default {
+  openResource: "Ir al recurso",
+  resourceAlternatives: "Otros enlaces ({{count}})",
+  resourceNoUrl: "No se encontró un enlace al recurso.",
+  resourceFormatUnknown: "El formato de esta cosecha no está disponible.",
+  resourceLinkError: "No se pudo obtener el enlace al recurso.",
   dark: 'Identificadores dARK',
   darkNaanMissing: 'NAAN sin configurar',
   darkGuide: 'Consulta los ARK asignados al repositorio, su estado y su última actualización.',

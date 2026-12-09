@@ -11,7 +11,7 @@ function reportPath(acronym: string, snapshot: number) {
 }
 
 export class HttpError extends Error {
-  constructor(readonly status: number) { super(`HTTP ${status}`) }
+  constructor(readonly status: number, readonly code?: string) { super(`HTTP ${status}`) }
 }
 
 export function dashboardApi(base: string, expire: () => void) {
@@ -20,7 +20,8 @@ export function dashboardApi(base: string, expire: () => void) {
     if (!response.ok) {
       // Only a failed private read expires an existing session. Login and /me handle their own 401s.
       if (response.status === 401 && !path.startsWith('/auth/') && path !== '/me') expire()
-      throw new HttpError(response.status)
+      const problem = await response.json().catch(() => undefined)
+      throw new HttpError(response.status, problem?.code)
     }
     if (response.status === 204 || path === '/auth/logout') return undefined as T
     return response.json()
@@ -97,6 +98,13 @@ export function dashboardApi(base: string, expire: () => void) {
         throw new InvalidDashboardResponse('Invalid records page')
       }
       return page
+    },
+    async resourceLinks(acronym: string, snapshot: number, identifier: string, signal: AbortSignal) {
+      const params = new URLSearchParams({ identifier })
+      const data = await request<unknown>(reportPath(acronym, snapshot) + '/resource-links?' + params, { signal })
+      if (!Array.isArray(data) || !data.every((url): url is string => typeof url === 'string' && /^https?:\/\//i.test(url) && URL.canParse(url)))
+        throw new InvalidDashboardResponse('Invalid resource links')
+      return data as string[]
     },
     async metadata(acronym: string, snapshot: number, identifier: string, signal: AbortSignal) {
       const params = new URLSearchParams({ identifier })

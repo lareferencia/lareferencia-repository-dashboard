@@ -1,3 +1,4 @@
+import { ResourceLinkAction } from './ResourceLinkAction'
 import { useEffect, useRef, useState } from 'react'
 import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined'
 import { Alert, Button, Chip, LinearProgress, Pagination, Paper, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material'
@@ -24,7 +25,7 @@ function RecordTable({ rows, rules, portal, empty, ...scope }: ReportScope & { e
         onClick={() => setSelected(row)}>{row.identifier}</Button></TableCell>
       <TableCell><RecordStatus valid={row.isValid} size="small" /></TableCell>
       <TableCell>{row.isTransformed ? <Chip size="small" color="warning" label={t('is_transformed')} /> : '—'}</TableCell>
-      <TableCell>{row.invalidRulesID?.length ?? '—'}</TableCell><TableCell align="right"><Button size="small" startIcon={<DescriptionOutlined />} onClick={() => setSelected(row)}>{t('detail')}</Button></TableCell>
+      <TableCell>{row.invalidRulesID?.length ?? '—'}</TableCell><TableCell align="right"><ResourceLinkAction {...scope} identifier={row.identifier} /><Button size="small" startIcon={<DescriptionOutlined />} onClick={() => setSelected(row)}>{t('detail')}</Button></TableCell>
     </TableRow>)}
       {!rows.length && <TableRow><TableCell colSpan={5} align="center">{empty}</TableCell></TableRow>}
     </TableBody>
