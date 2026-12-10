@@ -27,31 +27,7 @@ The six findings from the review were addressed against a local copy of the deve
 | Incomplete API responses and old bookmarks | The client validates session fields, record identifiers, snapshot membership, rule collections and pagination. An out-of-range Java integer resets to the first record page. Legacy unnamed rules and missing capture flags remain readable. | Component tests retried a malformed session and a malformed record page, preserving the cohort. Boundary tests covered page numbers above the Java limit and the largest accepted integer. |
 | Initial load and deployment examples | History, validation, statistics, the chart and language catalogs load separately. The repository selector ships with the entry to avoid a delay after login. The Nginx and Angular examples point maintainers to the current configuration guide. | The isolated Maven React ZIP's 17 files matched `web/dist` byte for byte. Authenticated Spanish, English and Portuguese direct links opened AREANDINA #6. [Current configuration](CONFIGURATION.md) |
 
-### Browser measurements
-
-Five fresh Chrome contexts per build, on the same machine. For initial rendering, the two builds used identical local API fixture responses. Times are navigation-to-interaction medians, and byte counts are the JavaScript actually fetched (gzip level 6). For the large-directory check, both builds received their static files locally while all source reads went through the same Docker gateway. Timing depends on browser, round-trip time and API load.
-
-| Measurement | Before | After |
-| --- | ---: | ---: |
-| Cold Spanish login | 175 ms | 128 ms |
-| Cold home, small directory | 222 ms | 172 ms |
-| Cold login/home JavaScript, uncompressed | 750,823 bytes | 648,084 bytes |
-| Cold login/home JavaScript, gzip | 234,717 bytes | 205,860 bytes |
-| Open home, 347 permitted sources | 310 ms, four list requests | 219 ms, one list request |
-| Select REV347 from navigation start | 374 ms | 546 ms |
-| Restore REV347 after reload | Four list requests | One list request and one ID lookup |
-
-Typing REV347 now triggers a debounced server search. In this local run that added time to the selection while reducing the total source rows transferred from 347 to 101. The frequency query still aggregates all matching values for accurate totals. The decrease in response size is repeatable. Seven-request local frequency timing samples varied with concurrent load, so these checks establish no latency guarantee.
-
-### Historical data and permissions
-
-- AREANDINA #6 contained 4,000 invalid records. Rule 5 passed 1,871 and failed 2,129. The filtered summary, rule table, occurrence CSV and record queries agreed with the archived baseline. Historical XML, exact-identifier access, logout and the network-denial checks passed through the gateway. [Validation procedure](evidencias/diagnostico-v5/README.md)
-- PA #3 and #4 each contained 3,444 valid records. Harvest durations were 50,982 seconds and 5,380 seconds. The comparison displayed a reduction of 12 h 40 min. [Harvest procedure](evidencias/historial-evolucion/README.md)
-- QAMIX mixed accepted and rejected records in one snapshot. A dashboard user with a QAMIX grant could open the harvest, snapshot choices and paged frequencies. A dashboard user without the grant got 403 on those reads and zero matching sources when searching by name or ID.
-
-### Mixed validation fixture
-
-QAMIX #8 and #10 came from full OAI harvests of the same six records. Both snapshots contained three valid and three invalid records and the same rule totals. With detailed capture enabled in #8, the title rule displayed **Sin recuento** and the two vocabulary rules offered **Ver ocurrencias**. With capture disabled on the validation action in #10 all three rules displayed **Sin recuento**. SQLite contained 13 occurrence rows for #8 and zero for #10. The snapshot data and the visible actions still agreed after re-enabling capture for future runs. [Detailed report](evidencias/qa-mixed/mixed-detailed.png) · [Language occurrences](evidencias/qa-mixed/mixed-language.png) · [Summary-only report](evidencias/qa-mixed/mixed-summary.png)
+### Regression fixtures
 
 The platform fixture lives in `testing/dashboard-validation/`. Its README describes importing the validator, serving the OAI sample, running the workers, and rerunning `verify.py` with the snapshot IDs allocated by a different installation.
 
@@ -59,7 +35,6 @@ The platform fixture lives in `testing/dashboard-validation/`. Its README descri
 
 - From `web/`: `npm ci`, `npm test` (40 tests passed). From the platform root: `mvn -pl lareferencia-repository-dashboard -Pdashboard-react package`. The package includes the localized HTML, catalogs and route assets.
 - From the platform root: `mvn -pl lareferencia-lrharvester-app -am -Dno-frontends -Dtest=HistoricalValidationReportTest,ApiV5DashboardCompatibilityControllerTest -Dsurefire.failIfNoSpecifiedTests=false package`. Six real-SQLite tests and six v5 controller tests passed. Maven also reported existing Javadoc errors in core and OCLC while packaging the runnable JAR successfully.
-- Browser checks included a production React build, the matching harvester in the copy, and the original PA/AREANDINA fixtures. The fixture checks covered widget configuration and failure handling. A subsequent check with Uruguay matched both usage counters against a separate request to the live provider for the same period. [Uruguay evidence](evidencias/estadisticas-uy/README.md) [Widget checks](../web/tests/gateway/history.py)
 
 ### Harvest comparison regression
 

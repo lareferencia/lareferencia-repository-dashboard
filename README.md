@@ -4,7 +4,7 @@ Interfaz React de solo lectura para consultar redes, cosechas, validaciones
 y estadísticas a través del adaptador `/api/v5/dashboard`. Usa la sesión local de
 Harvester y `/api/v5/me`; las cuentas y permisos se administran desde Admin Web.
 La API del Dashboard requiere rol ADMIN o DASHBOARD, según la autorización del
-backend. Para el resumen y las frecuencias filtradas y el XML histórico, usar el harvester del lock de plataforma (cambio `8d5575d`). Las pruebas de portada y diagnósticos están en [las evidencias del dashboard](docs/evidencias/).
+backend. Para el resumen y las frecuencias filtradas y el XML histórico, usar el harvester del lock de plataforma (cambio `8d5575d`). Las pruebas de portada y diagnósticos están en [las evidencias del dashboard](https://github.com/lareferencia/lareferencia-repository-dashboard/tree/5746371fa79d12d3aa9e386244ae2a72fe1a116a/docs/evidencias/).
 
 ## Compilación
 

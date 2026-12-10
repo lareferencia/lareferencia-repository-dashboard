@@ -10,7 +10,7 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
-BASELINE = Path(__file__).resolve().parents[3] / "docs/evidencias/e0-areandina-6"
+BASELINE = Path(__file__).resolve().parent / "fixtures/e0-areandina-6"
 FIRST = "oai:digitk.areandina.edu.co:areandina/1000"
 
 
