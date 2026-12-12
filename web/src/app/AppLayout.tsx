@@ -9,6 +9,7 @@ import { Avatar, Box, Container, Divider, Drawer, IconButton, List, ListItemButt
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'react-router-dom'
+import { version } from '../../package.json'
 import { languages, type Language } from '../i18n'
 
 const icons = { history: TimelapseOutlined, validation: FactCheckOutlined, statistics: BarChartOutlined, dark: LinkOutlined }
@@ -62,6 +63,12 @@ export function AppLayout({ language, links, account, profileName, children }: {
           {Object.entries(languages).map(([code, label]) => <MenuItem key={code} value={code}>{label}</MenuItem>)}
         </Select>
         {account && <Box sx={{ '& button': { minWidth: 0, px: expanded ? 2 : 0, color: 'inherit' }, '& .logout-label': { display: expanded ? 'inline' : 'none' }, '& .MuiButton-startIcon': { mr: expanded ? 1 : 0 } }}>{account}</Box>}
+        {/* Keep the build visible in the narrow rail without moving the account controls. */}
+        <Typography component="small" variant="caption" title={version}
+          sx={{ display: 'grid', placeItems: 'center', textAlign: 'center', alignSelf: 'center', width: expanded ? '100%' : 64, minHeight: 28,
+            fontSize: expanded ? 12 : 10, lineHeight: 1.35, opacity: 0.72, whiteSpace: 'pre-line', overflowWrap: 'anywhere' }}>
+          {expanded ? version : version.replace(/-SNAPSHOT$/, '\nSNAPSHOT')}
+        </Typography>
       </Stack>
     </Drawer>
     <Box component="main" sx={{ minWidth: 0, flexGrow: 1 }}>
