@@ -1,7 +1,7 @@
 {
   "name": "lareferencia-repository-dashboard-web",
   "private": true,
-  "version": "5.0.0-rc6-SNAPSHOT",
+  "version": "5.0.0-rc6",
   "type": "module",
   "scripts": {
     "dev": "vite",
