@@ -1,6 +1,18 @@
 import { fireEvent, screen, within } from '@testing-library/react'
 import { expect, it } from 'vitest'
+import { version } from '../package.json'
 import { fixture, open, user } from './dashboardFixture'
+
+it('shows the frontend build in the compact and expanded sidebar', async () => {
+  fixture()
+  await open()
+  const build = await screen.findByTitle(version)
+  expect(build).toBeVisible()
+  expect(build.textContent?.replace('\n', '-')).toBe(version)
+
+  fireEvent.click(screen.getByRole('button', { name: 'Menú' }))
+  expect(build).toHaveTextContent(version)
+})
 
 it('restores a rule deep link after login with CSRF and cookie credentials', async () => {
   const get = fixture({ '/api/v5/me': () => new Response(null, { status: 401 }),

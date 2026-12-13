@@ -1,3 +1,4 @@
+import { ResourceLinkAction } from './ResourceLinkAction'
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import OpenInNew from '@mui/icons-material/OpenInNew'
@@ -57,7 +58,7 @@ function Evaluation({ id, rule, row }: { id: string; rule?: Rule; row: Validatio
   </Stack></Paper>
 }
 
-function RecordIdentity({ row, portal }: { row: ValidationRecord; portal?: string }) {
+function RecordIdentity({ row, portal, ...scope }: { row: ValidationRecord; portal?: string; api: DashboardApi; acronym: string; snapshot: number }) {
   const { t } = useTranslation()
   const oai = getRecordUrl(row)
   const publication = portalUrl(row.id, portal)
@@ -74,6 +75,7 @@ function RecordIdentity({ row, portal }: { row: ValidationRecord; portal?: strin
       <Typography variant="caption" color="text.secondary">{t('internalId')}</Typography>
       <Typography variant="body2" sx={{ fontFamily: 'monospace', overflowWrap: 'anywhere' }}>{row.id}</Typography>
       <Stack direction="row" spacing={1}>
+        <ResourceLinkAction {...scope} identifier={row.identifier} />
         {oai && <Button href={oai} target="_blank" rel="noreferrer" variant="contained" size="small" startIcon={<OpenInNew />}>OAI GetRecord</Button>}
         {publication && <Button href={publication} target="_blank" rel="noreferrer" size="small">Portal</Button>}
       </Stack>
@@ -99,12 +101,13 @@ export function RecordDetail({ row, rules, portal, close, api, acronym, snapshot
     ['unknownFailures', failed.filter(id => catalog.get(id)?.mandatory == null)],
     ['valid_rules', (row.validRulesID ?? []).map(String)],
   ]
-  const count = failed.length + (row.validRulesID?.length ?? 0)
+  const skipped = (row.notApplicableRulesID ?? []).map(String)
+  const count = failed.length + (row.validRulesID?.length ?? 0) + skipped.length
   return <Dialog open onClose={close} maxWidth="lg" fullWidth aria-labelledby="record-title" aria-describedby="record-id"
     slotProps={{ paper: { sx: { borderRadius: 3 } } }}>
     <DialogTitle id="record-title" sx={{ pb: 1 }}>{t('validationDetails')}</DialogTitle>
     <DialogContent dividers><Stack spacing={2.25}>
-      <RecordIdentity row={row} portal={portal} />
+      <RecordIdentity row={row} portal={portal} api={api} acronym={acronym} snapshot={snapshot} />
       <Tabs value={tab} onChange={(_, value) => setTab(value)} aria-label={t('detail')} sx={{ borderBottom: 1, borderColor: 'divider' }}>
         <Tab value="validation" label={t('validation') + ' (' + count + ')'} /><Tab value="xml" label={t('historicalXml')} />
       </Tabs>
@@ -114,6 +117,12 @@ export function RecordDetail({ row, rules, portal, close, api, acronym, snapshot
           <Typography variant="subtitle2" component="h3">{t(group)} ({ids.length})</Typography>
           {ids.map(id => <Evaluation key={id} id={id} rule={catalog.get(id)} row={row} />)}
         </Stack>)}
+        {skipped.length > 0 && <Paper variant="outlined" sx={{ p: 1.75 }}>
+          <Typography component="h3" variant="subtitle2">{t('notApplicable')}</Typography>
+          <Box component="ul" sx={{ my: 0.5, pl: 2.5 }}>
+            {skipped.map(id => <li key={id}>{catalog.get(id)?.name || '#' + id}</li>)}
+          </Box>
+        </Paper>}
       </>}
     </Stack></DialogContent>
     <DialogActions sx={{ px: 3, py: 1.5, flexWrap: 'wrap' }}>
