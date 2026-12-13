@@ -1,6 +1,6 @@
 {
   "name": "frontend",
-  "version": "5.0.0-rc6",
+  "version": "5.0.0-rc7-SNAPSHOT",
   "scripts": {
     "ng": "ng",
     "start": "ng serve --configuration=es --port 8080",
